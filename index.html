@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Cream Star - Luxury Countdown</title>
+    <title>Cream Star - Luxury Celebration</title>
     <style>
         :root {
             --gold: #d4af37;
-            --vibrant-gold: #b8860b; /* Slightly darker gold for white background contrast */
+            --vibrant-gold: #b8860b;
             --dark: #02050a;
             --white: #ffffff;
             --text-main: #1a1a1a;
@@ -20,39 +20,30 @@
             display: flex; justify-content: center; align-items: center;
         }
 
-        /* FADED BACKGROUND LOGO */
+        /* CORRECTION: Lower opacity for extreme fade */
         .background-logo {
-            position: absolute;
-            top: 50%;
-            left: 50%;
+            position: absolute; top: 50%; left: 50%;
             transform: translate(-50%, -50%);
-            width: 70%; /* Large size */
-            opacity: 0.08; /* Very faded */
-            z-index: 0;
-            pointer-events: none;
+            width: 70%; opacity: 0.03; z-index: 0; pointer-events: none;
         }
 
         #fireworks { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;}
 
         .container {
             position: relative; z-index: 10; text-align: center;
-            background: rgba(255, 255, 255, 0.7); /* Translucent white */
-            padding: 25px 45px;
-            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 30px 50px; border-radius: 15px;
             border: 1px solid rgba(212, 175, 55, 0.3);
-            width: 85%;
-            max-width: 900px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            width: 85%; max-width: 950px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
             backdrop-filter: blur(5px);
         }
 
         .logo-box { margin-bottom: 15px; }
-
         .top-logo { 
-            width: 380px; 
+            width: 320px; 
             filter: drop-shadow(0 4px 10px rgba(0,0,0,0.1));
             animation: logoPump 1.8s ease-in-out infinite;
-            will-change: transform;
         }
 
         @keyframes logoPump {
@@ -60,35 +51,50 @@
             50% { transform: scale(1.07); }
         }
 
-        h1 { 
-            font-size: 1.8rem; 
-            color: var(--vibrant-gold); 
-            letter-spacing: 10px; 
-            text-transform: uppercase; 
-            margin: 0; 
+        /* CORRECTION: Shifted up using negative margin-top */
+        #greeting {
+            display: none;
+            font-size: 5.5rem; 
             font-weight: 900;
+            color: var(--vibrant-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1;
+            margin-top: -20px; 
+            margin-bottom: 20px;
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
+
+        #advert {
+            display: none;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.5;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeIn 2s ease-in forwards;
+        }
+
+        .highlight { color: var(--vibrant-gold); font-weight: 800; }
+
+        @keyframes popIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { font-size: 1.5rem; color: var(--vibrant-gold); letter-spacing: 8px; text-transform: uppercase; margin: 0; font-weight: 900;}
 
         .timer-row { display: flex; gap: 15px; justify-content: center; align-items: center; margin-top: 20px; }
-        .box { display: flex; flex-direction: column; width: 120px; }
-        
-        .num { 
-            font-size: 5rem; 
-            font-weight: 900;
-            line-height: 1; 
-            color: var(--text-main); /* Dark numbers for white background */
-        }
-
-        .lab { 
-            font-size: 0.9rem; 
-            color: var(--vibrant-gold); 
-            text-transform: uppercase; 
-            letter-spacing: 3px;
-            font-weight: 700;
-            margin-top: 8px;
-        }
-        
-        .sep { font-size: 3rem; opacity: 0.3; color: var(--text-main); padding-bottom: 35px; }
+        .box { display: flex; flex-direction: column; width: 110px; }
+        .num { font-size: 4.5rem; font-weight: 900; line-height: 1; color: var(--text-main); }
+        .lab { font-size: 0.8rem; color: var(--vibrant-gold); text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-top: 8px;}
+        .sep { font-size: 3rem; opacity: 0.3; padding-bottom: 35px; }
         #sec { color: #d90000; }
 
         #overlay {
@@ -118,35 +124,64 @@
             <img id="topLogo" class="top-logo" src="logo.png" onerror="this.src='logo.jpg';">
         </div>
         
-        <h1>New Year Countdown</h1>
-        
-        <div class="timer-row">
-            <div class="box"><span class="num" id="day">0</span><span class="lab">Days</span></div>
-            <div class="sep">:</div>
-            <div class="box"><span class="num" id="hrs">00</span><span class="lab">Hrs</span></div>
-            <div class="sep">:</div>
-            <div class="box"><span class="num" id="min">00</span><span class="lab">Mins</span></div>
-            <div class="sep">:</div>
-            <div class="box"><span class="num" id="sec">00</span><span class="lab">Secs</span></div>
+        <div id="main-content">
+            <div id="countdown-ui">
+                <h1>New Year Countdown</h1>
+                <div class="timer-row">
+                    <div class="box"><span class="num" id="day">0</span><span class="lab">Days</span></div>
+                    <div class="sep">:</div>
+                    <div class="box"><span class="num" id="hrs">00</span><span class="lab">Hrs</span></div>
+                    <div class="sep">:</div>
+                    <div class="box"><span class="num" id="min">00</span><span class="lab">Mins</span></div>
+                    <div class="sep">:</div>
+                    <div class="box"><span class="num" id="sec">00</span><span class="lab">Secs</span></div>
+                </div>
+            </div>
+
+            <div id="greeting">Happy New Year!</div>
+            <div id="advert">
+                "New Year, New cravings. <br> 
+                <span class="highlight">Experience thoughtfully crafted flavours</span> <br>
+                where every scoop and bite is made to impress."
+            </div>
         </div>
     </div>
 
     <script>
+        let countdownEnded = false;
+
         function startApp() {
             document.getElementById('overlay').style.display = 'none';
             initFireworks();
         }
 
         const target = new Date("Jan 1, 2026 00:00:00").getTime();
-        setInterval(() => {
+        const timerInterval = setInterval(() => {
             const now = new Date().getTime();
             const d = target - now;
-            if (d < 0) return;
-            document.getElementById("day").innerText = Math.floor(d/(1000*60*60*24));
-            document.getElementById("hrs").innerText = Math.floor((d%(1000*60*60*24))/(1000*60*60)).toString().padStart(2,'0');
-            document.getElementById("min").innerText = Math.floor((d%(1000*60*60))/(1000*60)).toString().padStart(2,'0');
-            document.getElementById("sec").innerText = Math.floor((d%(1000*60))/1000).toString().padStart(2,'0');
+
+            if (d <= 0 && !countdownEnded) {
+                countdownEnded = true;
+                showCelebration();
+                clearInterval(timerInterval);
+                return;
+            }
+
+            if (!countdownEnded) {
+                document.getElementById("day").innerText = Math.floor(d/(1000*60*60*24));
+                document.getElementById("hrs").innerText = Math.floor((d%(1000*60*60*24))/(1000*60*60)).toString().padStart(2,'0');
+                document.getElementById("min").innerText = Math.floor((d%(1000*60*60))/(1000*60)).toString().padStart(2,'0');
+                document.getElementById("sec").innerText = Math.floor((d%(1000*60))/1000).toString().padStart(2,'0');
+            }
         }, 1000);
+
+        function showCelebration() {
+            document.getElementById("countdown-ui").style.display = "none";
+            document.getElementById("greeting").style.display = "block";
+            setTimeout(() => {
+                document.getElementById("advert").style.display = "block";
+            }, 800);
+        }
 
         const canvas = document.getElementById('fireworks');
         const ctx = canvas.getContext('2d');
@@ -162,18 +197,14 @@
         class Particle {
             constructor(x, y, color) {
                 this.x = x; this.y = y; this.color = color;
-                this.velocity = { 
-                    x: (Math.random() - 0.5) * 10, 
-                    y: (Math.random() - 0.5) * 10 
-                };
+                this.velocity = { x: (Math.random() - 0.5) * 12, y: (Math.random() - 0.5) * 12 };
                 this.alpha = 1;
                 this.gravity = 0.08;
             }
             draw() {
                 ctx.globalAlpha = this.alpha;
                 ctx.fillStyle = this.color;
-                const size = Math.random() > 0.8 ? 3 : 2;
-                ctx.fillRect(this.x, this.y, size, size);
+                ctx.fillRect(this.x, this.y, 3, 3);
             }
             update() {
                 this.velocity.y += this.gravity;
@@ -185,20 +216,18 @@
 
         function createBurst() {
             const x = Math.random() * canvas.width;
-            const y = Math.random() * (canvas.height * 0.5);
-            // Swapped white for a dark gold/orange for visibility on white background
-            const colors = ['#d4af37', '#b8860b', '#ff4444', '#555555'];
+            const y = Math.random() * (canvas.height * 0.6);
+            const colors = ['#d4af37', '#b8860b', '#ff4444', '#f39c12'];
             const color = colors[Math.floor(Math.random() * colors.length)];
-            for (let i = 0; i < 35; i++) { 
+            const count = countdownEnded ? 60 : 35; 
+            for (let i = 0; i < count; i++) { 
                 particles.push(new Particle(x, y, color));
             }
         }
 
         function animate() {
-            // Trail effect now uses WHITE background to clear the screen
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.25)'; 
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.2)'; 
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-            
             for (let i = particles.length - 1; i >= 0; i--) {
                 particles[i].update();
                 particles[i].draw();
